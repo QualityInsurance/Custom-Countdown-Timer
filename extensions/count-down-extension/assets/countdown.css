@@ -1,0 +1,96 @@
+/* --- Base --- */
+.countdown-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--cdt-py, 15px) var(--cdt-px, 15px);
+  border-radius: 12px;
+  margin: 20px auto;
+  font-family: var(--cdt-font, Arial, sans-serif);
+  background: var(--cdt-bg, transparent);
+  color: var(--cdt-fg, inherit);
+}
+
+.countdown-title {
+  font-size: clamp(12px, calc(var(--cdt-title-size, 20px) * var(--cdt-scale, 1)), 48px);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.countdown-timer {
+  display: flex;
+  gap: clamp(2px, calc(6px * var(--cdt-scale, 1)), 14px);
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: clamp(44px, calc(70px * var(--cdt-scale, 1)), 120px);
+}
+
+.countdown-item span {
+  font-size: clamp(14px, calc(var(--cdt-digit-size, 28px) * var(--cdt-scale, 1)), 72px);
+  font-weight: 700;
+  display: block;
+}
+
+.countdown-item small {
+  font-size: clamp(8px, calc(var(--cdt-label-size, 12px) * var(--cdt-scale, 1)), 24px);
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.countdown-sep {
+  align-self: center;
+  font-size: clamp(14px, calc(var(--cdt-digit-size, 28px) * var(--cdt-scale, 1)), 72px);
+  font-weight: 700;
+  line-height: 1;
+  margin: 0 4px;
+  opacity: 0.6;
+}
+
+/* --- Alignment --- */
+.align-left { align-items: flex-start; text-align: left; }
+.align-center { align-items: center; text-align: center; }
+.align-right { align-items: flex-end; text-align: right; }
+
+/* --- Style: Classic --- */
+.countdown-wrapper.style-style1 .countdown-item {
+  border: 1px solid #ccc; padding: 8px 12px; border-radius: 6px;
+}
+.countdown-wrapper.style-style1 .countdown-item span { color: var(--cdt-fg, #000); }
+
+/* --- Style: Minimal Outline --- */
+.countdown-wrapper.style-style3 .countdown-item {
+  border: 2px solid #000; border-radius: 8px; padding: 8px;
+}
+.countdown-wrapper.style-style3 .countdown-item span { color: var(--cdt-fg, #333); }
+.countdown-wrapper.style-style3 .countdown-item small { opacity: 1; font-weight: 700; }
+
+/* --- Style: Flat Banner (no boxes) --- */
+.countdown-wrapper.style-style6 {
+  background: var(--cdt-bg, #e9f8ff);
+  color: var(--cdt-fg, #111);
+  border-radius: 14px;
+}
+.countdown-wrapper.style-style6 .countdown-item {
+  border: none; background: transparent; padding: 0 6px; min-width: auto;
+}
+.countdown-wrapper.style-style6 .countdown-item span { font-weight: 800; }
+.countdown-wrapper.style-style6 .countdown-sep {
+  font-weight: 800; opacity: 0.9; margin: 0 6px;
+  /* выравниваем двоеточия по цифрам (учитываем масштаб) */
+  transform: translateY(calc(-1 * clamp(8px, calc(var(--cdt-label-size, 12px) * var(--cdt-scale, 1)), 24px)));
+}
+.countdown-wrapper.style-style6 .countdown-timer { align-items: flex-start; }
+
+/* --- Very narrow placements --- */
+.countdown-wrapper.is-tiny .countdown-title { display: none; }
+
+/* --- Expired & CTA --- */
+.countdown-timer.expired { opacity: 0.8; }
+.countdown-cta {
+  display: inline-block; margin-top: 10px; padding: 10px 14px;
+  border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid currentColor;
+}

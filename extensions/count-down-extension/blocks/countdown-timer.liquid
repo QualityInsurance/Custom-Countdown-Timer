@@ -1,0 +1,99 @@
+<div
+  class="countdown-wrapper style-{{ block.settings.style }} align-{{ block.settings.align }}"
+  style="
+    --cdt-font: {{ block.settings.font_family }};
+    --cdt-title-size: {{ block.settings.title_size }}px;
+    --cdt-digit-size: {{ block.settings.digit_size }}px;
+    --cdt-label-size: {{ block.settings.label_size }}px;
+    --cdt-px: {{ block.settings.padding_x }}px;
+    --cdt-py: {{ block.settings.padding_y }}px;
+    {% if block.settings.fg_override %}--cdt-fg: {{ block.settings.fg_color }};{% endif %}
+    {% if block.settings.bg_override %}--cdt-bg: {{ block.settings.bg_color }};{% endif %}
+  "
+  data-end-iso="{{ block.settings.end_iso }}"
+  data-expired-text="{{ block.settings.expired_text }}"
+  data-hide-on-expire="{{ block.settings.hide_on_expire }}"
+  data-cta-text="{{ block.settings.cta_text }}"
+  data-cta-url="{{ block.settings.cta_url }}"
+  id="countdown-wrapper-{{ block.id }}"
+>
+  {% if block.settings.title != blank %}
+    <div class="countdown-title">{{ block.settings.title }}</div>
+  {% endif %}
+
+  <div id="countdown-{{ block.id }}" class="countdown-timer" aria-live="polite"></div>
+
+  {% if block.settings.cta_text != blank and block.settings.cta_url != blank %}
+    <a class="countdown-cta" href="{{ block.settings.cta_url }}">{{ block.settings.cta_text }}</a>
+  {% endif %}
+</div>
+
+{{ 'countdown.css' | asset_url | stylesheet_tag }}
+{{ 'timer.js' | asset_url | script_tag }}
+
+{% schema %}
+{
+  "name": "Countdown Timer (Presets)",
+  "target": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Text above timer", "default": "Get yourself a deal" },
+
+    { "type": "select", "id": "align", "label": "Alignment",
+      "options": [
+        { "value": "left",  "label": "Left" },
+        { "value": "center","label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+
+    { "type": "select", "id": "style", "label": "Timer style",
+      "options": [
+        { "value": "style1", "label": "Classic" },
+        { "value": "style3", "label": "Minimal Outline" },
+        { "value": "style6", "label": "Flat Banner" }
+      ],
+      "default": "style6"
+    },
+
+    { "type": "header", "content": "Typography" },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font family",
+      "options": [
+        { "value": "Arial, sans-serif", "label": "Arial" },
+        { "value": "Helvetica, Arial, sans-serif", "label": "Helvetica" },
+        { "value": "Trebuchet MS, sans-serif", "label": "Trebuchet MS" },
+        { "value": "Verdana, sans-serif", "label": "Verdana" },
+        { "value": "Tahoma, sans-serif", "label": "Tahoma" },
+        { "value": "Georgia, serif", "label": "Georgia" },
+        { "value": "Times New Roman, Times, serif", "label": "Times New Roman" },
+        { "value": "Courier New, monospace", "label": "Courier New" }
+      ],
+      "default": "Arial, sans-serif"
+    },
+    { "type": "range", "id": "title_size", "label": "Title size",  "min": 12, "max": 48, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "digit_size", "label": "Digits size", "min": 16, "max": 72, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "label_size", "label": "Labels size", "min": 8,  "max": 24, "step": 1, "unit": "px", "default": 12 },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "checkbox", "id": "fg_override", "label": "Override text & digits color", "default": false },
+    { "type": "color",    "id": "fg_color",    "label": "Text & digits color",       "default": "#111111" },
+    { "type": "checkbox", "id": "bg_override", "label": "Override background color",  "default": false },
+    { "type": "color",    "id": "bg_color",    "label": "Background color",           "default": "#e9f8ff" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "padding_x", "label": "Horizontal padding", "min": 0, "max": 48, "step": 1, "unit": "px", "default": 15 },
+    { "type": "range", "id": "padding_y", "label": "Vertical padding",   "min": 0, "max": 48, "step": 1, "unit": "px", "default": 15 },
+
+    { "type": "header", "content": "Timing & behavior" },
+    { "type": "text",     "id": "end_iso",       "label": "End datetime (ISO-8601, e.g. 2025-12-31T23:59:00Z)", "default": "2025-12-31T23:59:00Z" },
+    { "type": "text",     "id": "expired_text",  "label": "Text after expiry", "default": "Time is up!" },
+    { "type": "checkbox", "id": "hide_on_expire","label": "Hide timer after expiry", "default": false },
+
+    { "type": "text", "id": "cta_text", "label": "CTA text (optional)", "placeholder": "Shop now" },
+    { "type": "url",  "id": "cta_url",  "label": "CTA link (optional)" }
+  ]
+}
+{% endschema %}

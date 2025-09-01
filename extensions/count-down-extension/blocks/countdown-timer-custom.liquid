@@ -1,0 +1,66 @@
+{% assign inline_style = 'width: ' | append: block.settings.width | append: '%;' %}
+{% assign inline_style = inline_style
+  | append: ' background: ' | append: block.settings.bg_color | append: ';'
+  | append: ' color: ' | append: block.settings.text_color | append: ';' %}
+
+<div 
+  class="countdown-wrapper style-custom align-{{ block.settings.align }}"
+  style="{{ inline_style }}"
+  data-end-iso="{{ block.settings.end_iso }}"
+  data-expired-text="{{ block.settings.expired_text }}"
+  data-hide-on-expire="{{ block.settings.hide_on_expire }}"
+  data-cta-text="{{ block.settings.cta_text }}"
+  data-cta-url="{{ block.settings.cta_url }}"
+  id="countdown-wrapper-{{ block.id }}"
+  {% assign inline_style = inline_style
+  | append: ' --cdt-font: ' | append: block.settings.font_family | append: ';'
+  | append: ' --cdt-title-size: ' | append: block.settings.title_size | append: 'px;'
+  | append: ' --cdt-digit-size: ' | append: block.settings.digit_size | append: 'px;'
+  | append: ' --cdt-label-size: ' | append: block.settings.label_size | append: 'px;' %}
+
+>
+  {% if block.settings.title != blank %}
+    <div class="countdown-title">{{ block.settings.title }}</div>
+  {% endif %}
+
+  <div id="countdown-{{ block.id }}" class="countdown-timer" aria-live="polite"></div>
+
+  {% if block.settings.cta_text != blank and block.settings.cta_url != blank %}
+    <a class="countdown-cta" href="{{ block.settings.cta_url }}">{{ block.settings.cta_text }}</a>
+  {% endif %}
+</div>
+
+{{ 'countdown.css' | asset_url | stylesheet_tag }}
+{{ 'timer.js' | asset_url | script_tag }}
+
+{% schema %}
+{
+  "name": "Countdown Timer — Custom",
+  "target": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Text above timer", "default": "Get yourself a deal" },
+
+    { "type": "select", "id": "align", "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+
+    { "type": "range", "id": "width", "label": "Block width", "min": 20, "max": 100, "step": 5, "unit": "%", "default": 100 },
+
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#000000" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#ffffff" },
+
+    { "type": "text", "id": "end_iso", "label": "End datetime (ISO-8601, e.g. 2025-12-31T23:59:00Z)", "default": "2025-12-31T23:59:00Z" },
+
+    { "type": "text", "id": "expired_text", "label": "Text after expiry", "default": "Time is up!" },
+    { "type": "checkbox", "id": "hide_on_expire", "label": "Hide timer after expiry", "default": false },
+
+    { "type": "text", "id": "cta_text", "label": "CTA text (optional)", "placeholder": "Shop now" },
+    { "type": "url", "id": "cta_url", "label": "CTA link (optional)" }
+  ]
+}
+{% endschema %}

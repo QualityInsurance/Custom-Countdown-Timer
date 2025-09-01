@@ -1,0 +1,32 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "daf9ced065a78457e86e50651b2634bb"
+name = "Custom Countdown Timer"
+application_url = "https://infants-nearly-customized-cases.trycloudflare.com"
+embedded = true
+handle = "custom-countdown-timer"
+
+[build]
+include_config_on_deploy = true
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2025-07"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "write_products"
+
+[auth]
+redirect_urls = ["https://infants-nearly-customized-cases.trycloudflare.com/auth/callback", "https://infants-nearly-customized-cases.trycloudflare.com/auth/shopify/callback", "https://infants-nearly-customized-cases.trycloudflare.com/api/auth/callback"]
+
+[pos]
+embedded = false

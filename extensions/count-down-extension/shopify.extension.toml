@@ -1,0 +1,8 @@
+name = "Countdown Timer"
+handle = "countdown-timer"
+type = "theme"
+
+[[blocks]]
+name = "Countdown Timer Block"
+target = "section"
+file = "blocks/countdown-timer.liquid"
